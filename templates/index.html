@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake Profile Detector</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .fake {
+            color: red;
+        }
+
+        .real {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Instagram Fake Profile Detector</h2>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+
+        <input type="text" name="username" placeholder="Enter Instagram Username" required>
+
+        <input type="file" name="image" accept="image/*" required>
+
+        <button type="submit">Check Profile</button>
+
+    </form>
+
+    {% if prediction %}
+
+        <div class="result {{ 'fake' if prediction == 'Fake Profile' else 'real' }}">
+            Result: {{ prediction }}
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
